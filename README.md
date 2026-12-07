@@ -8,9 +8,10 @@
 
 **42 Graded Foil Packs · 90% Instant Buyback · Live `$FROSTY` Presale · Real-Time 3D Megastadium**
 
-[![Download Android APK v1.1.0](https://img.shields.io/badge/Android_APK-Download_v1.1.0-00e5ff?style=for-the-badge&logo=android&logoColor=041c24)](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.1.0/FrostyRips.apk)
-[![Download iOS IPA](https://img.shields.io/badge/iOS_IPA-Download_App-ffe500?style=for-the-badge&logo=apple&logoColor=0b1220)](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.1.0/FrostyRips-iOS.ipa)
+[![Download Android APK v1.2.0](https://img.shields.io/badge/Android_APK-Download_v1.2.0-00e5ff?style=for-the-badge&logo=android&logoColor=041c24)](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.2.0/FrostyRips.apk)
+[![Download iOS IPA](https://img.shields.io/badge/iOS_IPA-Download_App-ffe500?style=for-the-badge&logo=apple&logoColor=0b1220)](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.2.0/FrostyRips-iOS.ipa)
 [![iOS 1-Tap Install](https://img.shields.io/badge/iOS_1--Tap-Install_Profile-38bdf8?style=for-the-badge&logo=safari&logoColor=041c24)](https://frostrips.web.app/downloads/FrostyRips-iOS.mobileconfig)
+[![Telegram Mini App](https://img.shields.io/badge/Telegram_Mini_App-Stars_%26_TON-29b6f6?style=for-the-badge&logo=telegram&logoColor=ffffff)](https://frostrips.web.app/tg)
 [![App Download Page](https://img.shields.io/badge/Free_Foil_Pack-App_Landing-04ff00?style=for-the-badge&logo=googlechrome&logoColor=041c24)](https://frostrips.web.app/ad/landing/app)
 
 [![$FROSTY Presale LIVE](https://img.shields.io/badge/%24FROSTY_PRESALE-LIVE_+5%25_BONUS-ffbe00?style=for-the-badge&logo=ethereum&logoColor=0b1220)](https://frostyrips-presale.web.app)
@@ -22,7 +23,7 @@
 
 ---
 
-## 📱 Mobile App & Foil Pack Ripping (`v1.1.0`)
+## 📱 Mobile App & Foil Pack Ripping (`v1.2.0`)
 
 <div align="center">
 
@@ -30,7 +31,7 @@
   <img src="docs/media/frostyrips-app-demo.gif" alt="FrostyRips Mobile App & Foil Pack Ripping Video" width="100%" />
 </a>
 
-**[▶ Watch HD Video (`frostyrips-app-demo.mp4` • 720p30 + Audio)](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.1.0/frostyrips-app-demo.mp4)** · **[📱 Open App Download Page](https://frostrips.web.app/ad/landing/app)** · **[🤖 Download Fixed APK `v1.1.0`](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.1.0/FrostyRips.apk)**
+**[▶ Watch HD Video (`frostyrips-app-demo.mp4` • 720p30 + Audio)](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.1.0/frostyrips-app-demo.mp4)** · **[📱 Open App Download Page](https://frostrips.web.app/ad/landing/app)** · **[🤖 Download APK `v1.2.0`](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.2.0/FrostyRips.apk)** · **[✈️ Telegram Mini App](https://frostrips.web.app/tg)**
 
 </div>
 
@@ -115,24 +116,24 @@
 ---
 
 <details>
-<summary><b>📲 Install Guide (Android APK v1.1.0 &amp; iOS App) + What's Fixed in v1.1.0</b></summary>
+<summary><b>📲 Install Guide (Android APK v1.2.0 &amp; iOS App) + What's New in v1.2.0</b></summary>
 
-### What's Fixed in `v1.1.0`
-- **Zero mobile layout clipping or overflow:** Fixed topbar overflow (`620px → 412px`), un-truncated balance display, clean 1-row category bar, and repositioned Prize Wheel so nothing overlaps.
-- **Zero WebView flicker or freeze:** Removed forced software/hardware layer mismatch on Android, added WebGL render-process crash auto-recovery on Android & iOS, locked text scaling (`100%`), and eliminated false offline flashes.
-- **Full multi-site support inside the app:** Seamless navigation & `target="_blank"` handling across Pack Store (`frostrips.web.app`), `$FROSTY` Presale (`frostyrips-presale.web.app`), and 3D Megastadium (`frostyrips-stadium.web.app`), with a floating **`← PACKS`** return pill.
-- **Smoother mobile FPS:** Mobile DPR cap, reduced background canvas particle cost, and automatic canvas pause during pack rips & 3D battles.
+### What's New in `v1.2.0` (`versionCode 3`)
+- **Refreshed FrostyRips App Launcher Icons:** Updated `mdpi`/`hdpi`/`xhdpi`/`xxhdpi`/`xxxhdpi` square and round icons.
+- **Telegram Stars (`XTR`) & Native TON (`TON`) Deep Linking:** Seamless external handoff for `tg://`, `ton://`, `tonkeeper://`, `https://t.me/...`, `https://app.tonkeeper.com/...`, `metamask://`, and `phantom://`, plus direct `frostyrips://miniapp`, `frostyrips://tg`, `frostyrips://freepack`, and `frostyrips://cashier` routing.
+- **Upgraded `FrostyNative` Web-to-App Bridge:** Added `openMiniApp()`, `openFreePack()`, `openCashier()`, `openExternal(url)`, and expanded `getAppInfo()` alongside `openPacks()`, `openPresale()`, `openStadium()`, `vibrate()`, `share()`, and `copyText()`, with the floating **`← PACKS`** return pill visible across `/tg`, `/freepack`, Presale, and 3D Megastadium.
+- **Multi-Site WebGL2 Stability & Layout Fixes:** Zero topbar clipping, WebGL render-process recovery, and locked `100%` text scaling.
 
-### 🤖 Android (Direct Signed APK `v1.1.0`)
-1. Download **[`FrostyRips.apk` (`v1.1.0`)](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.1.0/FrostyRips.apk)**.
+### 🤖 Android (Direct Signed APK `v1.2.0`)
+1. Download **[`FrostyRips.apk` (`v1.2.0`)](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.2.0/FrostyRips.apk)** (or [`FrostyRips-v1.2.0.apk`](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.2.0/FrostyRips-v1.2.0.apk)).
 2. Open the file and allow **Install unknown apps** if prompted.
-3. Package: `com.frostyrips.app` · `versionCode 2` · Android 7.0–14+ · RSA-2048 v2+v3 signed.
-4. **SHA-256:** `85d9755667db73c5072b0bb819fb2f0dc9ac1729f0418f4af27d14e333d1cc01`
+3. Package: `com.frostyrips.app` · `versionCode 3` · Android 7.0–14+ · RSA-2048 v2+v3 signed.
+4. **SHA-256:** `18da85e4e2d552b6d1d983acda047a656eb18e0f4a1f15ccf586316c0cb7da74`
 
 ### 🍎 iOS (iPhone & iPad)
 - **Option 1 — 1-Tap Home Screen App (No Computer):** Open Safari and tap **[`FrostyRips-iOS.mobileconfig`](https://frostrips.web.app/downloads/FrostyRips-iOS.mobileconfig)** → **Settings → Profile Downloaded → Install**.
-- **Option 2 — Compiled Native `.ipa` (AltStore / SideStore / Sideloadly):** Download **[`FrostyRips-iOS.ipa`](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.1.0/FrostyRips-iOS.ipa)** (`SHA-256: ed0d27bde4adc3678a8a47e2900c84bdb0be5b9f51473ae0f81fda947c3841a5`).
-- **Option 3 — Xcode SwiftUI Source (`v1.1.0`):** Download **[`FrostyRips-iOS-App.zip`](https://frostrips.web.app/downloads/FrostyRips-iOS-App.zip)** or build [`ios/`](ios/) with `xcodegen generate`.
+- **Option 2 — Compiled Native `.ipa` (AltStore / SideStore / Sideloadly):** Download **[`FrostyRips-iOS.ipa`](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.2.0/FrostyRips-iOS.ipa)** (`SHA-256: ed0d27bde4adc3678a8a47e2900c84bdb0be5b9f51473ae0f81fda947c3841a5`).
+- **Option 3 — Xcode SwiftUI Source:** Download **[`FrostyRips-iOS-App.zip`](https://frostrips.web.app/downloads/FrostyRips-iOS-App.zip)** or build [`ios/`](ios/) with `xcodegen generate`.
 
 </details>
 
@@ -142,16 +143,17 @@
 | Resource | Live Link |
 | :--- | :--- |
 | **App Download Landing Page** | [https://frostrips.web.app/ad/landing/app](https://frostrips.web.app/ad/landing/app) |
+| **Telegram Mini App (Stars &amp; TON)** | [https://frostrips.web.app/tg](https://frostrips.web.app/tg) |
 | **`$FROSTY` Token Presale** | [https://frostyrips-presale.web.app](https://frostyrips-presale.web.app) |
 | **Official Foil Pack Store** | [https://frostrips.web.app](https://frostrips.web.app) |
 | **3D Megastadium Coliseum** | [https://frostyrips-stadium.web.app](https://frostyrips-stadium.web.app) |
-| **Android APK (`v1.1.0`)** | [Download `FrostyRips.apk`](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.1.0/FrostyRips.apk) |
-| **iOS `.ipa` + 1-Tap Profile** | [Download `FrostyRips-iOS.ipa`](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.1.0/FrostyRips-iOS.ipa) · [`FrostyRips-iOS.mobileconfig`](https://frostrips.web.app/downloads/FrostyRips-iOS.mobileconfig) |
+| **Android APK (`v1.2.0`)** | [Download `FrostyRips.apk`](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.2.0/FrostyRips.apk) |
+| **iOS `.ipa` + 1-Tap Profile** | [Download `FrostyRips-iOS.ipa`](https://github.com/X3DevBlake/frostyrips-mobile/releases/download/v1.2.0/FrostyRips-iOS.ipa) · [`FrostyRips-iOS.mobileconfig`](https://frostrips.web.app/downloads/FrostyRips-iOS.mobileconfig) |
 
 ```text
 frostyrips-mobile/
-├── android/    # Native Android WebGL2 WebView app (v1.1.0)
-├── ios/        # Native SwiftUI + WKWebView iOS app (v1.1.0) + 1-tap .mobileconfig
+├── android/    # Native Android WebGL2 WebView app (v1.2.0 / versionCode 3)
+├── ios/        # Native SwiftUI + WKWebView iOS app + 1-tap .mobileconfig
 ├── docs/media/ # Live screenshots & compact auto-playing GIF previews
 └── tools/      # Automated capture & HD MP4/GIF rendering pipeline
 ```

@@ -50,10 +50,14 @@ import android.widget.Toast;
 
 public class MainActivity extends Activity {
 
-    private static final String APP_VERSION = "1.1.0";
+    private static final String APP_VERSION = "1.2.0";
+    private static final int APP_VERSION_CODE = 3;
     private static final String PACKS_URL = "https://frostrips.web.app/?app=android&v=" + APP_VERSION;
     private static final String STADIUM_URL = "https://frostyrips-stadium.web.app/?app=android&v=" + APP_VERSION;
     private static final String PRESALE_URL = "https://frostyrips-presale.web.app/?app=android&v=" + APP_VERSION;
+    private static final String MINIAPP_URL = "https://frostrips.web.app/tg?app=android&v=" + APP_VERSION;
+    private static final String FREEPACK_URL = "https://frostrips.web.app/freepack?app=android&v=" + APP_VERSION;
+    private static final String CASHIER_URL = "https://frostrips.web.app/?cashier=1&app=android&v=" + APP_VERSION;
     private static final int FILE_CHOOSER_REQ = 4091;
 
     private FrameLayout root;
@@ -349,7 +353,10 @@ public class MainActivity extends Activity {
     private void updateReturnPillVisibility(String url) {
         if (returnToPacksPill == null || url == null) return;
         boolean onSubApp = url.contains("frostyrips-stadium.web.app")
-                || url.contains("frostyrips-presale.web.app");
+                || url.contains("frostyrips-presale.web.app")
+                || url.contains("/tg")
+                || url.contains("/miniapp")
+                || url.contains("/freepack");
         runOnUiThread(() -> returnToPacksPill.setVisibility(onSubApp ? View.VISIBLE : View.GONE));
     }
 
@@ -365,7 +372,16 @@ public class MainActivity extends Activity {
                 if ("presale".equalsIgnoreCase(host)) {
                     return PRESALE_URL;
                 }
-                String path = data.getPath() != null ? data.getPath() : "/";
+                if ("miniapp".equalsIgnoreCase(host) || "tg".equalsIgnoreCase(host) || "telegram".equalsIgnoreCase(host)) {
+                    return MINIAPP_URL;
+                }
+                if ("freepack".equalsIgnoreCase(host)) {
+                    return FREEPACK_URL;
+                }
+                if ("cashier".equalsIgnoreCase(host)) {
+                    return CASHIER_URL;
+                }
+                String path = data.getPath() != null && !data.getPath().isEmpty() ? data.getPath() : "/";
                 String query = data.getEncodedQuery();
                 return "https://frostrips.web.app" + path
                         + (query != null ? "?" + query + "&app=android&v=" + APP_VERSION : "?app=android&v=" + APP_VERSION);
@@ -387,9 +403,27 @@ public class MainActivity extends Activity {
                 webView.loadUrl(STADIUM_URL);
             } else if ("presale".equals(host)) {
                 webView.loadUrl(PRESALE_URL);
+            } else if ("miniapp".equals(host) || "tg".equals(host) || "telegram".equals(host)) {
+                webView.loadUrl(MINIAPP_URL);
+            } else if ("freepack".equals(host)) {
+                webView.loadUrl(FREEPACK_URL);
+            } else if ("cashier".equals(host)) {
+                webView.loadUrl(CASHIER_URL);
             } else {
                 webView.loadUrl(PACKS_URL);
             }
+            return true;
+        }
+
+        if ("tg".equals(scheme)
+                || "ton".equals(scheme)
+                || "tonkeeper".equals(scheme)
+                || "metamask".equals(scheme)
+                || "phantom".equals(scheme)
+                || "t.me".equals(host)
+                || host.endsWith(".t.me")
+                || "app.tonkeeper.com".equals(host)) {
+            openExternalUri(uri);
             return true;
         }
 
@@ -462,7 +496,7 @@ public class MainActivity extends Activity {
         box.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("FOIL PACKS  •  $FROSTY PRESALE  •  3D STADIUM");
+        sub.setText("FOIL PACKS  •  STARS & TON  •  $FROSTY  •  3D STADIUM");
         sub.setTextColor(Color.parseColor("#7DD3FC"));
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         sub.setLetterSpacing(0.10f);
@@ -674,8 +708,34 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void openMiniApp() {
+            runOnUiThread(() -> webView.loadUrl(MINIAPP_URL));
+        }
+
+        @JavascriptInterface
+        public void openFreePack() {
+            runOnUiThread(() -> webView.loadUrl(FREEPACK_URL));
+        }
+
+        @JavascriptInterface
+        public void openCashier() {
+            runOnUiThread(() -> webView.loadUrl(CASHIER_URL));
+        }
+
+        @JavascriptInterface
+        public void openExternal(String url) {
+            if (url == null || url.trim().isEmpty()) return;
+            runOnUiThread(() -> {
+                try {
+                    openExternalUri(Uri.parse(url.trim()));
+                } catch (Exception ignored) {
+                }
+            });
+        }
+
+        @JavascriptInterface
         public String getAppInfo() {
-            return "{\"platform\":\"android\",\"version\":\"" + APP_VERSION + "\",\"package\":\"com.frostyrips.app\"}";
+            return "{\"platform\":\"android\",\"version\":\"" + APP_VERSION + "\",\"versionCode\":" + APP_VERSION_CODE + ",\"package\":\"com.frostyrips.app\",\"miniAppUrl\":\"" + MINIAPP_URL + "\",\"presaleUrl\":\"" + PRESALE_URL + "\"}";
         }
     }
 }
